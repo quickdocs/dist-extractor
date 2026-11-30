@@ -31,7 +31,7 @@ jobs:
       - name: Push Docker image
         run: |
           image_name=ghcr.io/quickdocs/quicklisp-dist-all
-          version=$(docker images ghcr.io/quickdocs/quicklisp-dist-all | tail -n +2 | head -n 1 | awk '{ print $2 }')
+          version=$(make quicklisp_version)
           docker push "$image_name:$version"
       - name: Get deployment ID
         id: deployment
